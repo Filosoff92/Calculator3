@@ -1,99 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
+<LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:padding="8dp">
 
-    <!-- Дисплей -->
     <TextView
         android:id="@+id/display"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:gravity="end|center_vertical"
         android:text="@string/zero"
-        android:textSize="60sp"
+        android:textSize="48sp"
         android:background="?attr/displayBackground"
-        android:padding="24dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/buttonPanel"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"/>
+        android:padding="16dp"/>
 
-    <!-- Панель кнопок -->
-    <LinearLayout
-        android:id="@+id/buttonPanel"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="8dp"
-        app:layout_constraintStart_toEndOf="@+id/display"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent">
+    <TextView
+        android:id="@+id/themeLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:padding="4dp"/>
 
-        <!-- Row 1 -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:weightSum="4">
-            <Button android:id="@+id/btn7" style="@style/CalcButton" android:text="@string/d7" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn8" style="@style/CalcButton" android:text="@string/d8" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn9" style="@style/CalcButton" android:text="@string/d9" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnDivide" style="@style/CalcButton" android:text="@string/op_div" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-        </LinearLayout>
+    <GridLayout
+        android:id="@+id/buttonGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="3"
+        android:alignmentMode="alignMargins"
+        android:columnCount="4"
+        android:rowCount="5"
+        android:useDefaultMargins="true">
 
-        <!-- Row 2 -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:weightSum="4">
-            <Button android:id="@+id/btn4" style="@style/CalcButton" android:text="@string/d4" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn5" style="@style/CalcButton" android:text="@string/d5" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn6" style="@style/CalcButton" android:text="@string/d6" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnMultiply" style="@style/CalcButton" android:text="@string/op_mul" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-        </LinearLayout>
+        <!-- Кнопки такие же, как в портрете -->
+        <Button android:id="@+id/btn7" style="@style/CalcButton" android:text="@string/d7"/>
+        <Button android:id="@+id/btn8" style="@style/CalcButton" android:text="@string/d8"/>
+        <Button android:id="@+id/btn9" style="@style/CalcButton" android:text="@string/d9"/>
+        <Button android:id="@+id/btnDivide" style="@style/CalcButton" android:text="@string/op_div"/>
 
-        <!-- Row 3 -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:weightSum="4">
-            <Button android:id="@+id/btn1" style="@style/CalcButton" android:text="@string/d1" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn2" style="@style/CalcButton" android:text="@string/d2" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btn3" style="@style/CalcButton" android:text="@string/d3" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnMinus" style="@style/CalcButton" android:text="@string/op_sub" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-        </LinearLayout>
+        <Button android:id="@+id/btn4" style="@style/CalcButton" android:text="@string/d4"/>
+        <Button android:id="@+id/btn5" style="@style/CalcButton" android:text="@string/d5"/>
+        <Button android:id="@+id/btn6" style="@style/CalcButton" android:text="@string/d6"/>
+        <Button android:id="@+id/btnMultiply" style="@style/CalcButton" android:text="@string/op_mul"/>
 
-        <!-- Row 4 -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:weightSum="3">
-            <Button android:id="@+id/btn0" style="@style/CalcButton" android:text="@string/d0" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnDot" style="@style/CalcButton" android:text="." android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnPlus" style="@style/CalcButton" android:text="@string/op_add" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-        </LinearLayout>
+        <Button android:id="@+id/btn1" style="@style/CalcButton" android:text="@string/d1"/>
+        <Button android:id="@+id/btn2" style="@style/CalcButton" android:text="@string/d2"/>
+        <Button android:id="@+id/btn3" style="@style/CalcButton" android:text="@string/d3"/>
+        <Button android:id="@+id/btnMinus" style="@style/CalcButton" android:text="@string/op_sub"/>
 
-        <!-- Row 5 -->
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:weightSum="2">
-            <Button android:id="@+id/btnClear" style="@style/CalcButton" android:text="@string/op_clear" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-            <Button android:id="@+id/btnEquals" style="@style/CalcButton" android:text="@string/op_eq" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
-        </LinearLayout>
+        <Button android:id="@+id/btn0" style="@style/CalcButton" android:text="@string/d0"/>
+        <Button android:id="@+id/btnDot" style="@style/CalcButton" android:text="."/>
+        <Button android:id="@+id/btnPlus" style="@style/CalcButton" android:text="@string/op_add"/>
+        <Button android:id="@+id/btnEquals" style="@style/CalcButton" android:text="@string/op_eq"/>
 
-    </LinearLayout>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <Button android:id="@+id/btnClear" style="@style/CalcButton" android:text="@string/op_clear"/>
+        <Button android:visibility="invisible" style="@style/CalcButton"/>
+        <Button android:visibility="invisible" style="@style/CalcButton"/>
+        <Button android:visibility="invisible" style="@style/CalcButton"/>
+    </GridLayout>
+</LinearLayout>
